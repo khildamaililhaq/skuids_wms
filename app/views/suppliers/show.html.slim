@@ -1,0 +1,21 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Detail Pemasok
+  .flex.gap-2
+    = link_to "Ubah", edit_supplier_path(@supplier), class: "btn btn-warning"
+    = link_to "Kembali", suppliers_path, class: "btn btn-ghost"
+
+.card.bg-base-100.shadow-xl.max-w-2xl
+  .card-body
+    .grid.grid-cols-1.md:grid-cols-2.gap-4
+      div
+        .text-sm.opacity-60 Nama Pemasok
+        .text-lg.font-semibold = @supplier.name
+      div
+        .text-sm.opacity-60 Nama Kontak
+        .text-lg.font-semibold = @supplier.contact_person
+      div
+        .text-sm.opacity-60 Telepon
+        .text-lg.font-semibold = @supplier.phone
+    .mt-4
+      .text-sm.opacity-60 Alamat
+      .text-lg = @supplier.address

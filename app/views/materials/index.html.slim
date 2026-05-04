@@ -1,0 +1,36 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Data Material
+  = link_to "Tambah Material", new_material_path, class: "btn btn-primary"
+
+.card.bg-base-100.shadow-xl
+  .card-body
+    = search_form_for @q, html: { class: "flex gap-2 mb-4" } do |f|
+      = f.search_field :name_cont, placeholder: "Cari nama material...", class: "input input-bordered w-full max-w-sm"
+      = f.submit "Cari", class: "btn btn-secondary"
+      = link_to "Reset", materials_path, class: "btn btn-ghost"
+
+    .overflow-x-auto
+      table.table.table-zebra.w-full
+        thead
+          tr
+            th = sort_link(@q, :name, "Nama")
+            th = sort_link(@q, :sku, "SKU")
+            th = sort_link(@q, :unit, "Satuan")
+            th = sort_link(@q, :price, "Harga")
+            th = sort_link(@q, :current_stock, "Stok")
+            th Aksi
+        tbody
+          - @materials.each do |material|
+            tr
+              td = material.name
+              td = material.sku
+              td = material.unit
+              td = number_to_currency(material.price, unit: "Rp ", delimiter: ".", precision: 0)
+              td = material.current_stock
+              td.flex.gap-2
+                = link_to "Detail", material, class: "btn btn-sm btn-info"
+                = link_to "Ubah", edit_material_path(material), class: "btn btn-sm btn-warning"
+                = button_to "Hapus", material, method: :delete, data: { turbo_confirm: "Yakin ingin menghapus?" }, class: "btn btn-sm btn-error"
+
+    .mt-4.flex.justify-center
+      == @pagy.series_nav

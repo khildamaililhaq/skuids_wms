@@ -1,0 +1,42 @@
+doctype html
+html data-theme="light"
+  head
+    title = content_for(:title) || "Skuids Wms"
+    meta name="viewport" content="width=device-width,initial-scale=1"
+    meta name="apple-mobile-web-app-capable" content="yes"
+    meta name="application-name" content="Skuids Wms"
+    meta name="mobile-web-app-capable" content="yes"
+    = csrf_meta_tags
+    = csp_meta_tag
+
+    = yield :head
+
+    link rel="icon" href="/favicon.ico" type="image/x-icon"
+    link rel="icon" href="/logo.png" type="image/png"
+    link rel="apple-touch-icon" href="/logo.png"
+
+    / DaisyUI CDN
+    link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.min.css" rel="stylesheet" type="text/css"
+
+    / Tom Select CDN
+    link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet" type="text/css"
+
+    = stylesheet_link_tag :app, "data-turbo-track": "reload"
+    = javascript_importmap_tags
+
+  body
+    = render(NavbarComponent.new)
+    
+    .drawer.lg:drawer-open
+      input#main-drawer.drawer-toggle type="checkbox"
+      .drawer-content.p-4.md:p-8
+        - if notice
+          .alert.alert-info.mb-4 = notice
+        - if alert
+          .alert.alert-error.mb-4 = alert
+          
+        = yield
+      
+      .drawer-side.z-40
+        label.drawer-overlay for="main-drawer" aria-label="close sidebar"
+        = render(SidebarComponent.new)

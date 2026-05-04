@@ -1,0 +1,12 @@
+.nested-fields.flex.gap-4.items-end.mb-2 data-new-record=f.object.new_record?.to_s
+  .flex-1
+    = f.association :work_type, collection: WorkType.all, label: "Jenis Pekerjaan", include_blank: true, input_html: { class: "select select-bordered w-full", required: true, data: { controller: "tom-select", tom_select_placeholder_value: "Cari jenis pekerjaan..." } }, wrapper: false, label_html: { class: "label label-text" }
+  .w-24
+    = f.input :qty, label: "Qty", input_html: { class: "input input-bordered w-full", type: "number", step: "0.1", min: 0 }, wrapper: false, label_html: { class: "label label-text" }
+  .w-32
+    = f.input :price, label: "Harga", input_html: { class: "input input-bordered w-full", type: "number", step: "0.1", min: 0 }, wrapper: false, label_html: { class: "label label-text" }
+  .w-28
+    = f.input :estimate_hours, label: "Jam", input_html: { class: "input input-bordered w-full", type: "number", step: "0.1", min: 0 }, wrapper: false, label_html: { class: "label label-text" }
+  .mb-1
+    = f.hidden_field :_destroy
+    button.btn.btn-error.btn-sm type="button" data-action="nested-form#remove" Hapus

@@ -1,0 +1,43 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Data Invoice Penjualan
+  = link_to "Buat Invoice Manual", new_invoice_path, class: "btn btn-primary"
+
+.card.bg-base-100.shadow-xl
+  .card-body
+    = search_form_for @q, html: { class: "flex gap-2 mb-4" } do |f|
+      = f.search_field :invoice_number_cont, placeholder: "Cari nomor invoice...", class: "input input-bordered w-full max-w-sm"
+      = f.select :status_eq, Invoice::STATUSES, { include_blank: "Semua Status" }, class: "select select-bordered"
+      = f.submit "Cari", class: "btn btn-secondary"
+      = link_to "Reset", invoices_path, class: "btn btn-ghost"
+
+    .overflow-x-auto
+      table.table.table-zebra.w-full
+        thead
+          tr
+            th = sort_link(@q, :invoice_number, "No. Invoice")
+            th = sort_link(@q, :project_execution_id, "Eksekusi Proyek")
+            th = sort_link(@q, :status, "Status")
+            th = sort_link(@q, :amount, "Nominal")
+            th = sort_link(@q, :due_date, "Jatuh Tempo")
+            th Aksi
+        tbody
+          - @invoices.each do |invoice|
+            tr
+              td.font-semibold = invoice.invoice_number
+              td = invoice.project_execution ? "Proyek ##{invoice.project_execution.id}" : "-"
+              td
+                - if invoice.status == 'paid'
+                  .badge.badge-success Lunas
+                - else
+                  .badge.badge-warning Belum Bayar
+              td = number_to_currency(invoice.amount, unit: "Rp ", delimiter: ".", precision: 0)
+              td = invoice.due_date&.strftime("%d %b %Y")
+              td.flex.gap-2
+                = link_to "Detail", invoice, class: "btn btn-sm btn-info"
+                - if invoice.status != 'paid'
+                  = button_to "Bayar", pay_invoice_path(invoice), method: :patch, class: "btn btn-sm btn-success"
+                  = link_to "Ubah", edit_invoice_path(invoice), class: "btn btn-sm btn-warning"
+                = button_to "Hapus", invoice, method: :delete, data: { turbo_confirm: "Yakin ingin menghapus invoice ini?" }, class: "btn btn-sm btn-error" unless invoice.status == 'paid'
+
+    .mt-4.flex.justify-center
+      == @pagy.series_nav

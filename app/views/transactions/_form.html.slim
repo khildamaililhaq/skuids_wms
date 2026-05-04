@@ -1,0 +1,22 @@
+.card.bg-base-100.shadow-xl.max-w-2xl.mx-auto
+  .card-body
+    h2.text-2xl.font-bold.mb-4
+      - if transaction.persisted?
+        | Ubah Transaksi Manual
+      - else
+        | Tambah Transaksi Manual
+
+    = simple_form_for transaction, html: { class: "space-y-4" } do |f|
+      .form-control
+        = f.input :date, label: "Tanggal Kas", as: :date, html5: true, input_html: { class: "input input-bordered w-full" }, wrapper: false, label_html: { class: "label label-text" }
+      .grid.grid-cols-1.md:grid-cols-2.gap-4
+        .form-control
+          = f.input :transaction_type, label: "Tipe Kas", collection: ["INCOME", "EXPENSE"], input_html: { class: "select select-bordered w-full" }, wrapper: false, label_html: { class: "label label-text" }, include_blank: false
+        .form-control
+          = f.input :amount, label: "Nominal", input_html: { class: "input input-bordered w-full", type: "number", step: "0.1" }, wrapper: false, label_html: { class: "label label-text" }
+      .form-control
+        = f.input :description, label: "Deskripsi", input_html: { class: "textarea textarea-bordered w-full", rows: 3 }, wrapper: false, label_html: { class: "label label-text" }, as: :text
+
+      .form-control.mt-6.flex.gap-2
+        = f.button :submit, "Simpan Kas", class: "btn btn-primary"
+        = link_to "Batal", transactions_path, class: "btn btn-ghost"

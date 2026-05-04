@@ -1,0 +1,2 @@
+module ProjectInquiriesHelper
+end

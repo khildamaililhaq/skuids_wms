@@ -1,0 +1,98 @@
+.flex.flex-col.gap-8
+  header.flex.justify-between.items-end
+    div
+      h1.text-3xl.font-bold Selamat Datang, #{current_user&.email&.split('@')&.first&.capitalize}
+      p.opacity-60 Berikut adalah ringkasan workshop Anda hari ini.
+    .text-sm.opacity-60 = Date.current.strftime("%A, %d %B %Y")
+
+  / Stats Row
+  .grid.grid-cols-1.md:grid-cols-2.lg:grid-cols-4.gap-4
+    .stats.shadow.bg-primary.text-primary-content
+      .stat
+        .stat-title.text-primary-content.opacity-70 Total Material
+        .stat-value = @total_materials
+        .stat-desc.text-primary-content.opacity-70 Jenis barang unik
+    
+    .stats.shadow.bg-secondary.text-secondary-content
+      .stat
+        .stat-title.text-secondary-content.opacity-70 Nilai Stok
+        .stat-value.text-2xl = number_to_currency(@total_stock_value, unit: "Rp ", delimiter: ".", precision: 0)
+        .stat-desc.text-secondary-content.opacity-70 Estimasi nilai gudang
+
+    .stats.shadow.bg-accent.text-accent-content
+      .stat
+        .stat-title.text-accent-content.opacity-70 Inquiry Aktif
+        .stat-value = @active_inquiries
+        .stat-desc.text-accent-content.opacity-70 Menunggu persetujuan
+
+    .stats.shadow.bg-neutral.text-neutral-content
+      .stat
+        .stat-title.text-neutral-content.opacity-70 Invoice Pending
+        .stat-value = @pending_invoices
+        .stat-desc.text-neutral-content.opacity-70 = number_to_currency(@total_pending_amount, unit: "Rp ", delimiter: ".", precision: 0)
+
+  .grid.grid-cols-1.lg:grid-cols-3.gap-8
+    / Recent Transactions
+    .lg:col-span-2.card.bg-base-100.shadow-xl
+      .card-body
+        .flex.justify-between.items-center.mb-4
+          h2.card-title Transaksi Terakhir
+          = link_to "Lihat Semua", transactions_path, class: "btn btn-ghost btn-xs"
+        
+        .overflow-x-auto
+          table.table.table-sm
+            thead
+              tr
+                th Tanggal
+                th Tipe
+                th Nominal
+                th Keterangan
+            tbody
+              - @recent_transactions.each do |t|
+                tr
+                  td = t.date&.strftime("%d/%m/%y")
+                  td
+                    - if t.transaction_type == 'INCOME'
+                      .badge.badge-success.badge-xs Masuk
+                    - else
+                      .badge.badge-error.badge-xs Keluar
+                  td.font-mono
+                    - if t.transaction_type == 'INCOME'
+                      span.text-success = "+#{number_to_currency(t.amount, unit: "", precision: 0)}"
+                    - else
+                      span.text-error = "-#{number_to_currency(t.amount, unit: "", precision: 0)}"
+                  td.truncate.max-w-xs = t.description
+
+    / Financial Overview
+    .card.bg-base-100.shadow-xl
+      .card-body
+        h2.card-title Ringkasan Kas
+        .flex.flex-col.gap-4.mt-4
+          .flex.flex-col.gap-1
+            .flex.justify-between.text-sm
+              span Pemasukan
+              span.text-success = number_to_currency(@income_total, unit: "Rp ", precision: 0)
+            progress.progress.progress-success.w-full value="#{@income_total}" max="#{@income_total + @expense_total + 1}"
+          
+          .flex.flex-col.gap-1
+            .flex.justify-between.text-sm
+              span Pengeluaran
+              span.text-error = number_to_currency(@expense_total, unit: "Rp ", precision: 0)
+            progress.progress.progress-error.w-full value="#{@expense_total}" max="#{@income_total + @expense_total + 1}"
+          
+          .divider
+          
+          .flex.justify-between.items-center
+            span.font-bold Saldo Saat Ini
+            span.text-xl.font-bold class=(@balance >= 0 ? "text-success" : "text-error")
+              = number_to_currency(@balance, unit: "Rp ", precision: 0)
+
+  / Quick Actions
+  .card.bg-base-100.shadow-xl
+    .card-body
+      h2.card-title Akses Cepat
+      .flex.flex-wrap.gap-2.mt-2
+        = link_to "Buat Inquiry", new_project_inquiry_path, class: "btn btn-outline btn-primary"
+        = link_to "Tambah Pemasok", new_supplier_path, class: "btn btn-outline"
+        = link_to "Beli Material", new_purchase_order_path, class: "btn btn-outline"
+        = link_to "Stock Opname", new_stock_movement_path, class: "btn btn-outline"

@@ -1,0 +1,43 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Data Pergerakan Stok
+  = link_to "Tambah Manual / Opname", new_stock_movement_path, class: "btn btn-primary"
+
+.card.bg-base-100.shadow-xl
+  .card-body
+    = search_form_for @q, html: { class: "flex gap-2 mb-4" } do |f|
+      = f.search_field :material_name_cont, placeholder: "Cari material...", class: "input input-bordered w-full max-w-sm"
+      = f.select :movement_type_eq, ["IN", "OUT", "OPNAME"], { include_blank: "Semua Tipe" }, class: "select select-bordered"
+      = f.submit "Cari", class: "btn btn-secondary"
+      = link_to "Reset", stock_movements_path, class: "btn btn-ghost"
+
+    .overflow-x-auto
+      table.table.table-zebra.w-full
+        thead
+          tr
+            th Tanggal
+            th = sort_link(@q, :material_name, "Material")
+            th Tipe
+            th Qty
+            th Referensi
+            th Aksi
+        tbody
+          - @stock_movements.each do |sm|
+            tr
+              td = sm.date&.strftime("%d %b %Y")
+              td = sm.material&.name
+              td
+                - if sm.movement_type == 'IN'
+                  .badge.badge-success IN
+                - elsif sm.movement_type == 'OUT'
+                  .badge.badge-error OUT
+                - else
+                  .badge.badge-info OPNAME
+              td = sm.quantity
+              td = sm.reference_type ? "#{sm.reference_type} ##{sm.reference_id}" : "-"
+              td.flex.gap-2
+                = link_to "Detail", sm, class: "btn btn-sm btn-info"
+                = link_to "Ubah", edit_stock_movement_path(sm), class: "btn btn-sm btn-warning"
+                = button_to "Hapus", sm, method: :delete, data: { turbo_confirm: "Yakin ingin menghapus? Stok material akan dihitung ulang secara otomatis." }, class: "btn btn-sm btn-error"
+
+    .mt-4.flex.justify-center
+      == @pagy.series_nav

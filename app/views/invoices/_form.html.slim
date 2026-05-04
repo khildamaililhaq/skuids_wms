@@ -1,0 +1,28 @@
+.card.bg-base-100.shadow-xl.max-w-2xl.mx-auto
+  .card-body
+    h2.text-2xl.font-bold.mb-4
+      - if invoice.persisted?
+        | Ubah Invoice
+      - else
+        | Buat Invoice Baru
+
+    = simple_form_for invoice, html: { class: "space-y-4" } do |f|
+      .grid.grid-cols-1.md:grid-cols-2.gap-4
+        .form-control
+          = f.input :invoice_number, label: "Nomor Invoice", input_html: { class: "input input-bordered w-full" }, wrapper: false, label_html: { class: "label label-text" }
+        .form-control
+          = f.association :project_execution, label: "ID Eksekusi Proyek", input_html: { class: "select select-bordered w-full" }, wrapper: false, label_html: { class: "label label-text" }
+      .grid.grid-cols-1.md:grid-cols-2.gap-4
+        .form-control
+          = f.input :amount, label: "Nominal Tagihan", input_html: { class: "input input-bordered w-full", type: "number", step: "0.1" }, wrapper: false, label_html: { class: "label label-text" }
+        .form-control
+          = f.input :status, label: "Status Pembayaran", collection: Invoice::STATUSES, input_html: { class: "select select-bordered w-full" }, wrapper: false, label_html: { class: "label label-text" }, include_blank: false
+      .form-control
+        = f.input :due_date, label: "Tanggal Jatuh Tempo", as: :date, html5: true, input_html: { class: "input input-bordered w-full max-w-xs" }, wrapper: false, label_html: { class: "label label-text" }
+      
+      .alert.alert-info.mt-4
+        span Bila mengubah status menjadi <strong>paid (Lunas)</strong>, sistem akan membuat catatan pemasukan (INCOME) secara otomatis di menu Transaksi Kas.
+      
+      .form-control.mt-6.flex.gap-2
+        = f.button :submit, "Simpan Invoice", class: "btn btn-primary"
+        = link_to "Batal", invoices_path, class: "btn btn-ghost"

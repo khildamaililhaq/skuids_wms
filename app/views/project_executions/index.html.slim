@@ -1,0 +1,43 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Data Pelaksanaan Proyek
+  = link_to "Buat Pelaksanaan", new_project_execution_path, class: "btn btn-primary"
+
+.card.bg-base-100.shadow-xl
+  .card-body
+    = search_form_for @q, html: { class: "flex gap-2 mb-4" } do |f|
+      = f.search_field :project_inquiry_title_cont, placeholder: "Cari judul proyek...", class: "input input-bordered w-full max-w-sm"
+      = f.select :status_eq, ["Mulai", "Dalam Proses", "Selesai", "Batal"], { include_blank: "Semua Status" }, class: "select select-bordered"
+      = f.submit "Cari", class: "btn btn-secondary"
+      = link_to "Reset", project_executions_path, class: "btn btn-ghost"
+
+    .overflow-x-auto
+      table.table.table-zebra.w-full
+        thead
+          tr
+            th ID Eksekusi
+            th = sort_link(@q, :project_inquiry_title, "Inquiry Proyek")
+            th = sort_link(@q, :status, "Status")
+            th = sort_link(@q, :progress, "Progres (%)")
+            th = sort_link(@q, :start_date, "Tgl Mulai")
+            th = sort_link(@q, :end_date, "Tgl Selesai")
+            th Aksi
+        tbody
+          - @project_executions.each do |execution|
+            tr
+              td.font-semibold = "\#EXEC-#{execution.id.to_s.rjust(4, '0')}"
+              td = execution.project_inquiry&.title
+              td = execution.status
+              td = "#{execution.progress}%"
+              td = execution.start_date&.strftime("%d %b %Y")
+              td = execution.end_date&.strftime("%d %b %Y")
+              td.flex.gap-2
+                = link_to "Detail", execution, class: "btn btn-sm btn-info"
+                - if execution.status != "Persiapan"
+                  = link_to "Track", track_progress_project_execution_path(execution), class: "btn btn-sm btn-primary"
+                - if execution.status == "Persiapan"
+                  = button_to "Mulai", project_execution_path(execution, project_execution: { status: "Dalam Proses" }), method: :patch, class: "btn btn-sm btn-success"
+                = link_to "Ubah", edit_project_execution_path(execution), class: "btn btn-sm btn-warning"
+                = button_to "Hapus", execution, method: :delete, data: { turbo_confirm: "Yakin ingin menghapus pelaksanaan ini?" }, class: "btn btn-sm btn-error"
+
+    .mt-4.flex.justify-center
+      == @pagy.series_nav

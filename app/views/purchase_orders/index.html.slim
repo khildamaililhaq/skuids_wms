@@ -1,0 +1,38 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Data Purchase Order
+  = link_to "Tambah PO", new_purchase_order_path, class: "btn btn-primary"
+
+.card.bg-base-100.shadow-xl
+  .card-body
+    = search_form_for @q, html: { class: "flex gap-2 mb-4" } do |f|
+      = f.search_field :supplier_name_cont, placeholder: "Cari pemasok...", class: "input input-bordered w-full max-w-sm"
+      = f.submit "Cari", class: "btn btn-secondary"
+      = link_to "Reset", purchase_orders_path, class: "btn btn-ghost"
+
+    .overflow-x-auto
+      table.table.table-zebra.w-full
+        thead
+          tr
+            th ID PO
+            th = sort_link(@q, :supplier_name, "Pemasok")
+            th = sort_link(@q, :status, "Status")
+            th = sort_link(@q, :total_amount, "Total Tagihan")
+            th Aksi
+        tbody
+          - @purchase_orders.each do |po|
+            tr
+              td = "\#PO-#{po.id.to_s.rjust(4, '0')}"
+              td = po.supplier&.name
+              td
+                - if po.status == 'completed'
+                  .badge.badge-success Selesai
+                - else
+                  .badge.badge-warning Draft
+              td = number_to_currency(po.total_amount, unit: "Rp ", delimiter: ".", precision: 0)
+              td.flex.gap-2
+                = link_to "Detail", po, class: "btn btn-sm btn-info"
+                = link_to "Ubah", edit_purchase_order_path(po), class: "btn btn-sm btn-warning" unless po.status == 'completed'
+                = button_to "Hapus", po, method: :delete, data: { turbo_confirm: "Yakin ingin menghapus?" }, class: "btn btn-sm btn-error"
+
+    .mt-4.flex.justify-center
+      == @pagy.series_nav

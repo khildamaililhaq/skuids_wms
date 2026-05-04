@@ -1,0 +1,30 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Detail Pergerakan Stok
+  .flex.gap-2
+    = link_to "Ubah", edit_stock_movement_path(@stock_movement), class: "btn btn-warning"
+    = link_to "Kembali", stock_movements_path, class: "btn btn-ghost"
+
+.card.bg-base-100.shadow-xl.max-w-2xl
+  .card-body
+    .grid.grid-cols-1.md:grid-cols-2.gap-4
+      div
+        .text-sm.opacity-60 Tanggal
+        .text-lg.font-semibold = @stock_movement.date&.strftime("%d %B %Y")
+      div
+        .text-sm.opacity-60 Material
+        .text-lg.font-semibold = @stock_movement.material&.name
+      div
+        .text-sm.opacity-60 Tipe Pergerakan
+        .text-lg.font-semibold
+          - if @stock_movement.movement_type == 'IN'
+            .badge.badge-success IN
+          - elsif @stock_movement.movement_type == 'OUT'
+            .badge.badge-error OUT
+          - else
+            .badge.badge-info OPNAME
+      div
+        .text-sm.opacity-60 Kuantitas
+        .text-lg.font-semibold = @stock_movement.quantity
+      div
+        .text-sm.opacity-60 Deskripsi / Referensi
+        .text-lg = @stock_movement.reference_type ? "#{@stock_movement.reference_type} ##{@stock_movement.reference_id}" : "-"

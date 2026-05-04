@@ -1,0 +1,75 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Detail Inquiry Proyek
+  .flex.gap-2
+    = link_to "Cetak PDF", pdf_project_inquiry_path(@project_inquiry), class: "btn btn-outline"
+    = link_to "Ubah", edit_project_inquiry_path(@project_inquiry), class: "btn btn-warning"
+    = link_to "Kembali", project_inquiries_path, class: "btn btn-ghost"
+
+.card.bg-base-100.shadow-xl.mb-6
+  .card-body
+    .grid.grid-cols-1.md:grid-cols-2.gap-4
+      div
+        .text-sm.opacity-60 Judul Proyek
+        .text-lg.font-semibold = @project_inquiry.title
+      div
+        .text-sm.opacity-60 Pelanggan
+        .text-lg.font-semibold = @project_inquiry.customer&.name
+      div
+        .text-sm.opacity-60 Status
+        .text-lg.font-semibold = @project_inquiry.status 
+
+.grid.grid-cols-1.md:grid-cols-2.gap-6.mb-6
+  .card.bg-base-100.shadow-xl
+    .card-body
+      h3.text-xl.font-bold Material
+      table.table.table-sm
+        thead
+          tr
+            th Material
+            th Qty
+            th Harga Satuan
+            th Total
+        tbody
+          - @project_inquiry.inquiry_materials.each do |item|
+            tr
+              td = item.material&.name
+              td = item.qty
+              td = number_to_currency(item.price, unit: "Rp ", delimiter: ".", precision: 0)
+              td = number_to_currency(item.total, unit: "Rp ", delimiter: ".", precision: 0)
+
+  .card.bg-base-100.shadow-xl
+    .card-body
+      h3.text-xl.font-bold Pekerjaan
+      table.table.table-sm
+        thead
+          tr
+            th Jenis Pekerjaan
+            th Qty
+            th Harga Satuan
+            th Total
+        tbody
+          - @project_inquiry.inquiry_works.each do |work|
+            tr
+              td = work.work_type&.name
+              td = work.qty
+              td = number_to_currency(work.price, unit: "Rp ", delimiter: ".", precision: 0)
+              td = number_to_currency((work.qty || 0) * (work.price || 0), unit: "Rp ", delimiter: ".", precision: 0)
+
+.card.bg-base-100.shadow-xl.max-w-md.ml-auto
+  .card-body
+    table.table.table-sm
+      tr
+        td Total Material:
+        td.text-right = number_to_currency(@project_inquiry.total_material_cost, unit: "Rp ", delimiter: ".", precision: 0)
+      tr
+        td Total Pekerjaan:
+        td.text-right = number_to_currency(@project_inquiry.total_work_cost, unit: "Rp ", delimiter: ".", precision: 0)
+      tr
+        td Margin (#{@project_inquiry.margin}%):
+        td.text-right = number_to_currency((@project_inquiry.total_material_cost + @project_inquiry.total_work_cost) * (@project_inquiry.margin || 0) / 100.0, unit: "Rp ", delimiter: ".", precision: 0)
+      tr
+        td Pajak (#{@project_inquiry.tax}%):
+        td.text-right = number_to_currency(((@project_inquiry.total_material_cost + @project_inquiry.total_work_cost) * (1 + (@project_inquiry.margin || 0) / 100.0)) * (@project_inquiry.tax || 0) / 100.0, unit: "Rp ", delimiter: ".", precision: 0)
+      tr.font-bold.text-lg
+        td Grand Total:
+        td.text-right.text-primary = number_to_currency(@project_inquiry.grand_total, unit: "Rp ", delimiter: ".", precision: 0)

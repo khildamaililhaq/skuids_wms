@@ -1,0 +1,25 @@
+div id="#{dom_id project_inquiry}"
+  p
+    strong Customer:
+    =< project_inquiry.customer_id
+  p
+    strong Title:
+    =< project_inquiry.title
+  p
+    strong Status:
+    =< project_inquiry.status
+  p
+    strong Total material cost:
+    =< project_inquiry.total_material_cost
+  p
+    strong Total work cost:
+    =< project_inquiry.total_work_cost
+  p
+    strong Margin:
+    =< project_inquiry.margin
+  p
+    strong Tax:
+    =< project_inquiry.tax
+  p
+    strong Grand total:
+    =< project_inquiry.grand_total

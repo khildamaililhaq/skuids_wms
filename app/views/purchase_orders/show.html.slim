@@ -1,0 +1,42 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Detail Purchase Order
+  .flex.gap-2
+    - if @purchase_order.status != 'completed'
+      = link_to "Ubah", edit_purchase_order_path(@purchase_order), class: "btn btn-warning"
+    = link_to "Kembali", purchase_orders_path, class: "btn btn-ghost"
+
+- if @purchase_order.status == 'completed'
+  .alert.alert-success.mb-6
+    span PO Selesai. Transaksi stok dan keuangan sudah dicatat otomatis.
+
+.card.bg-base-100.shadow-xl.mb-6
+  .card-body
+    .grid.grid-cols-1.md:grid-cols-3.gap-4
+      div
+        .text-sm.opacity-60 Pemasok
+        .text-lg.font-semibold = @purchase_order.supplier&.name
+      div
+        .text-sm.opacity-60 Status
+        .text-lg.font-semibold = @purchase_order.status
+      div
+        .text-sm.opacity-60 Total Tagihan
+        .text-lg.font-semibold.text-primary = number_to_currency(@purchase_order.total_amount, unit: "Rp ", delimiter: ".", precision: 0)
+
+.card.bg-base-100.shadow-xl
+  .card-body
+    h3.text-xl.font-bold Item Dibeli
+    - if @purchase_order.purchase_order_items.any?
+      table.table.table-sm.mt-4
+        thead
+          tr
+            th Material
+            th Qty
+            th Harga
+        tbody
+          - @purchase_order.purchase_order_items.each do |item|
+            tr
+              td = item.material&.name
+              td = item.qty
+              td = number_to_currency(item.price, unit: "Rp ", delimiter: ".", precision: 0)
+    - else
+      .text-sm.opacity-60.mt-4 Tidak ada detail item.

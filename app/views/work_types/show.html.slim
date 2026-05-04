@@ -1,0 +1,18 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Detail Jenis Pekerjaan
+  .flex.gap-2
+    = link_to "Ubah", edit_work_type_path(@work_type), class: "btn btn-warning"
+    = link_to "Kembali", work_types_path, class: "btn btn-ghost"
+
+.card.bg-base-100.shadow-xl.max-w-2xl
+  .card-body
+    .grid.grid-cols-1.md:grid-cols-2.gap-4
+      div
+        .text-sm.opacity-60 Nama Pekerjaan
+        .text-lg.font-semibold = @work_type.name
+      div
+        .text-sm.opacity-60 Harga Default
+        .text-lg.font-semibold = number_to_currency(@work_type.default_price, unit: "Rp ", delimiter: ".", precision: 0)
+    .mt-4
+      .text-sm.opacity-60 Deskripsi
+      .text-lg = @work_type.description

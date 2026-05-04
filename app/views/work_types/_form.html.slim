@@ -1,0 +1,14 @@
+.card.bg-base-100.shadow-xl.max-w-2xl.mx-auto
+  .card-body
+    = simple_form_for work_type, html: { class: "space-y-4" } do |f|
+      .form-control
+        = f.input :name, label: "Nama Pekerjaan", input_html: { class: "input input-bordered w-full" }, wrapper: false, label_html: { class: "label label-text" }
+      .form-control
+        = f.input :default_price, label: "Harga Default", input_html: { class: "input input-bordered w-full", type: "number", step: "0.01" }, wrapper: false, label_html: { class: "label label-text" }
+      .form-control
+        = f.input :estimate_hours, label: "Estimasi Jam", input_html: { class: "input input-bordered w-full", type: "number", step: "0.1", min: 0 }, wrapper: false, label_html: { class: "label label-text" }
+      .form-control
+        = f.input :description, label: "Deskripsi", input_html: { class: "textarea textarea-bordered w-full", rows: 3 }, wrapper: false, label_html: { class: "label label-text" }, as: :text
+      .form-control.mt-6.flex.gap-2
+        = f.button :submit, "Simpan", class: "btn btn-primary"
+        = link_to "Batal", work_types_path, class: "btn btn-ghost"

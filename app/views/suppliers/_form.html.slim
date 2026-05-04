@@ -1,0 +1,14 @@
+.card.bg-base-100.shadow-xl.max-w-2xl.mx-auto
+  .card-body
+    = simple_form_for supplier, html: { class: "space-y-4" } do |f|
+      .form-control
+        = f.input :name, label: "Nama Pemasok", input_html: { class: "input input-bordered w-full" }, wrapper: false, label_html: { class: "label label-text" }
+      .form-control
+        = f.input :contact_person, label: "Nama Kontak", input_html: { class: "input input-bordered w-full" }, wrapper: false, label_html: { class: "label label-text" }
+      .form-control
+        = f.input :phone, label: "Telepon", input_html: { class: "input input-bordered w-full" }, wrapper: false, label_html: { class: "label label-text" }
+      .form-control
+        = f.input :address, label: "Alamat", input_html: { class: "textarea textarea-bordered w-full", rows: 3 }, wrapper: false, label_html: { class: "label label-text" }, as: :text
+      .form-control.mt-6.flex.gap-2
+        = f.button :submit, "Simpan", class: "btn btn-primary"
+        = link_to "Batal", suppliers_path, class: "btn btn-ghost"

@@ -1,0 +1,36 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Detail Invoice
+  .flex.gap-2
+    - if @invoice.status != 'paid'
+      = link_to "Ubah", edit_invoice_path(@invoice), class: "btn btn-warning"
+    = link_to "Kembali", invoices_path, class: "btn btn-ghost"
+
+- if @invoice.status == 'paid'
+  .alert.alert-success.mb-6
+    span Invoice ini sudah <strong>Lunas</strong>. Penerimaan dana telah tercatat.
+
+.card.bg-base-100.shadow-xl.max-w-2xl
+  .card-body
+    .grid.grid-cols-1.md:grid-cols-2.gap-4
+      div
+        .text-sm.opacity-60 No. Invoice
+        .text-lg.font-semibold = @invoice.invoice_number
+      div
+        .text-sm.opacity-60 Pelanggan Proyek
+        .text-lg = @invoice.project_execution&.project_inquiry&.customer&.name || "-"
+      div
+        .text-sm.opacity-60 ID Eksekusi Proyek
+        .text-lg = @invoice.project_execution ? "Proyek ##{@invoice.project_execution.id}" : "-"
+      div
+        .text-sm.opacity-60 Status
+        .text-lg.font-semibold
+          - if @invoice.status == 'paid'
+            .badge.badge-success Lunas
+          - else
+            .badge.badge-warning Belum Bayar
+      div
+        .text-sm.opacity-60 Jatuh Tempo
+        .text-lg = @invoice.due_date&.strftime("%d %B %Y")
+      div
+        .text-sm.opacity-60 Nominal Tagihan
+        .text-2xl.font-bold.text-primary = number_to_currency(@invoice.amount, unit: "Rp ", delimiter: ".", precision: 0)

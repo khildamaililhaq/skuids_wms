@@ -1,0 +1,36 @@
+doctype html
+html data-theme="light"
+  head
+    title = content_for(:title) || "Skuids WMS - Masuk"
+    meta name="viewport" content="width=device-width,initial-scale=1"
+    = csrf_meta_tags
+    = csp_meta_tag
+    link rel="icon" href="/favicon.ico" type="image/x-icon"
+    link rel="icon" href="/logo.png" type="image/png"
+    link rel="apple-touch-icon" href="/logo.png"
+
+    / DaisyUI CDN
+    link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.min.css" rel="stylesheet" type="text/css"
+
+    / Tom Select CDN
+    link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css" rel="stylesheet" type="text/css"
+    
+    = stylesheet_link_tag :app, "data-turbo-track": "reload"
+    = javascript_importmap_tags
+
+  body.bg-base-200.min-h-screen.flex.items-center.justify-center
+    .w-full.max-w-md.p-4
+      .text-center.mb-8
+        .flex.justify-center.mb-4
+          img style="height: 80px; width: auto; object-fit: contain;" src="/logo.png" alt="Skuids WMS Logo"
+        h1.text-4xl.font-bold.text-primary Skuids WMS
+        p.text-base-content.opacity-60 Workshop Management System
+      
+      - if notice
+        .alert.alert-info.mb-4 = notice
+      - if alert
+        .alert.alert-error.mb-4 = alert
+
+      .card.bg-base-100.shadow-2xl
+        .card-body
+          = yield

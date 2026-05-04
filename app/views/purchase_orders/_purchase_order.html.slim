@@ -1,0 +1,10 @@
+div id="#{dom_id purchase_order}"
+  p
+    strong Supplier:
+    =< purchase_order.supplier_id
+  p
+    strong Status:
+    =< purchase_order.status
+  p
+    strong Total amount:
+    =< purchase_order.total_amount

@@ -1,0 +1,58 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Data Transaksi Kas
+  = link_to "Tambah Transaksi Manual", new_transaction_path, class: "btn btn-primary"
+
+.grid.grid-cols-1.md:grid-cols-3.gap-4.mb-6
+  .stats.shadow.bg-success.text-success-content
+    .stat
+      .stat-title.text-success-content.opacity-70 Total Pemasukan
+      .stat-value.text-2xl = number_to_currency(@total_income, unit: "Rp ", precision: 0)
+  .stats.shadow.bg-error.text-error-content
+    .stat
+      .stat-title.text-error-content.opacity-70 Total Pengeluaran
+      .stat-value.text-2xl = number_to_currency(@total_expense, unit: "Rp ", precision: 0)
+  .stats.shadow.bg-neutral.text-neutral-content
+    .stat
+      .stat-title.text-neutral-content.opacity-70 Saldo Kas
+      .stat-value.text-2xl = number_to_currency(@balance, unit: "Rp ", precision: 0)
+
+.card.bg-base-100.shadow-xl
+  .card-body
+    = search_form_for @q, html: { class: "flex gap-2 mb-4" } do |f|
+      = f.search_field :description_cont, placeholder: "Cari deskripsi...", class: "input input-bordered w-full max-w-sm"
+      = f.select :transaction_type_eq, ["INCOME", "EXPENSE"], { include_blank: "Semua Tipe" }, class: "select select-bordered"
+      = f.submit "Cari", class: "btn btn-secondary"
+      = link_to "Reset", transactions_path, class: "btn btn-ghost"
+
+    .overflow-x-auto
+      table.table.table-zebra.w-full
+        thead
+          tr
+            th Tanggal
+            th = sort_link(@q, :transaction_type, "Tipe")
+            th = sort_link(@q, :amount, "Nominal")
+            th = sort_link(@q, :description, "Deskripsi")
+            th Referensi
+            th Aksi
+        tbody
+          - @transactions.each do |t|
+            tr
+              td = t.date&.strftime("%d %b %Y")
+              td
+                - if t.transaction_type == 'INCOME'
+                  .badge.badge-success INCOME
+                - else
+                  .badge.badge-error EXPENSE
+              td 
+                - if t.transaction_type == 'INCOME'
+                  span.text-success = "+ #{number_to_currency(t.amount, unit: "Rp ", delimiter: ".", precision: 0)}"
+                - else
+                  span.text-error = "- #{number_to_currency(t.amount, unit: "Rp ", delimiter: ".", precision: 0)}"
+              td = t.description
+              td = t.reference_type ? "#{t.reference_type} ##{t.reference_id}" : "-"
+              td.flex.gap-2
+                = link_to "Ubah", edit_transaction_path(t), class: "btn btn-sm btn-warning" unless t.reference_type.present?
+                = button_to "Hapus", t, method: :delete, data: { turbo_confirm: "Yakin ingin menghapus transaksi manual ini?" }, class: "btn btn-sm btn-error" unless t.reference_type.present?
+
+    .mt-4.flex.justify-center
+      == @pagy.series_nav

@@ -1,0 +1,27 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Detail Material
+  .flex.gap-2
+    = link_to "Ubah", edit_material_path(@material), class: "btn btn-warning"
+    = link_to "Kembali", materials_path, class: "btn btn-ghost"
+
+.card.bg-base-100.shadow-xl.max-w-2xl
+  .card-body
+    .grid.grid-cols-1.md:grid-cols-2.gap-4
+      div
+        .text-sm.opacity-60 Nama Material
+        .text-lg.font-semibold = @material.name
+      div
+        .text-sm.opacity-60 SKU
+        .text-lg.font-semibold = @material.sku
+      div
+        .text-sm.opacity-60 Satuan
+        .text-lg.font-semibold = @material.unit
+      div
+        .text-sm.opacity-60 Harga
+        .text-lg.font-semibold = number_to_currency(@material.price, unit: "Rp ", delimiter: ".", precision: 0)
+      div
+        .text-sm.opacity-60 Stok Saat Ini
+        .text-lg.font-semibold = @material.current_stock
+    .mt-4
+      .text-sm.opacity-60 Deskripsi
+      .text-lg = @material.description

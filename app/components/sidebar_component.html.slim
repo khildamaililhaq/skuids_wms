@@ -1,0 +1,32 @@
+aside.sidebar-root
+  .sidebar-shell
+    .sidebar-header
+      .sidebar-brand
+        img.sidebar-logo src="/logo.png" alt="Skuids WMS"
+        .sidebar-brand-text
+          .sidebar-brand-title Skuids WMS
+          .sidebar-brand-sub Navigasi
+
+    nav.sidebar-nav aria-label="Navigasi utama"
+      ul.sidebar-list
+        - primary_links.each do |item|
+          li
+            = link_to item.path, link_options(item, type: :primary) do
+              span.sidebar-label = item.label
+
+      - menu_sections.each do |section|
+        .sidebar-section
+          p.sidebar-section-title class=(section_active?(section) ? "is-active" : nil) = section.title
+          ul.sidebar-list.sidebar-sublist
+            - section.items.each do |item|
+              li
+                = link_to item.path, link_options(item, type: :sub) do
+                  span.sidebar-label = item.label
+
+      - if footer_links.any?
+        .sidebar-divider
+        ul.sidebar-list
+          - footer_links.each do |item|
+            li
+              = link_to item.path, link_options(item, type: :primary, extra_class: "sidebar-link--danger") do
+                span.sidebar-label = item.label

@@ -1,0 +1,23 @@
+.card.bg-base-100.shadow-xl.max-w-2xl.mx-auto
+  .card-body
+    h2.text-2xl.font-bold.mb-4
+      - if project_execution.persisted?
+        | Ubah Pelaksanaan Proyek
+      - else
+        | Buat Pelaksanaan Proyek
+
+    = simple_form_for project_execution, html: { class: "space-y-4" } do |f|
+      .form-control
+        = f.association :project_inquiry, label: "Pilih Inquiry yang Disetujui", collection: ProjectInquiry.where(status: 'Approved'), input_html: { class: "select select-bordered w-full" }, wrapper: false, label_html: { class: "label label-text" }
+      .grid.grid-cols-1.md:grid-cols-2.gap-4
+        .form-control
+          = f.input :status, label: "Status Pengerjaan", collection: ["Persiapan", "Dalam Proses", "Selesai", "Batal"], input_html: { class: "select select-bordered w-full" }, wrapper: false, label_html: { class: "label label-text" }, include_blank: false
+      .grid.grid-cols-1.md:grid-cols-2.gap-4
+        .form-control
+          = f.input :start_date, label: "Tanggal Mulai", as: :date, html5: true, input_html: { class: "input input-bordered w-full max-w-xs" }, wrapper: false, label_html: { class: "label label-text" }
+        .form-control
+          = f.input :end_date, label: "Estimasi Tanggal Selesai", as: :date, html5: true, input_html: { class: "input input-bordered w-full max-w-xs" }, wrapper: false, label_html: { class: "label label-text" }
+      
+      .form-control.mt-6.flex.gap-2
+        = f.button :submit, "Simpan", class: "btn btn-primary"
+        = link_to "Batal", project_executions_path, class: "btn btn-ghost"

@@ -1,0 +1,35 @@
+.flex.justify-between.items-center.mb-6
+  h1.text-2xl.font-bold Detail Pelaksanaan Proyek
+  .flex.gap-2
+    - if @project_execution.status != "Persiapan"
+      = link_to "Track Progress", track_progress_project_execution_path(@project_execution), class: "btn btn-primary"
+    = link_to "Ubah", edit_project_execution_path(@project_execution), class: "btn btn-warning"
+    = link_to "Buat Invoice", new_invoice_path(project_execution_id: @project_execution.id), class: "btn btn-success"
+    = link_to "Kembali", project_executions_path, class: "btn btn-ghost"
+
+.card.bg-base-100.shadow-xl.max-w-3xl
+  .card-body
+    .grid.grid-cols-1.md:grid-cols-2.gap-6
+      div
+        .text-sm.opacity-60 Judul Inquiry
+        .text-lg.font-bold = @project_execution.project_inquiry&.title
+      div
+        .text-sm.opacity-60 Pelanggan
+        .text-lg = @project_execution.project_inquiry&.customer&.name
+
+      div
+        .text-sm.opacity-60 Status Pengerjaan
+        .text-lg
+          .badge.badge-primary.p-3 = @project_execution.status
+      div
+        .text-sm.opacity-60 Progres
+        .flex.items-center.gap-4
+          progress.progress.progress-primary.w-full value="#{@project_execution.progress}" max="100"
+          span.font-bold = "#{@project_execution.progress}%"
+
+      div
+        .text-sm.opacity-60 Tanggal Mulai
+        .text-lg = @project_execution.start_date&.strftime("%d %B %Y")
+      div
+        .text-sm.opacity-60 Tanggal Selesai
+        .text-lg = @project_execution.end_date&.strftime("%d %B %Y")
