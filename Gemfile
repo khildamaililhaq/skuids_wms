@@ -67,7 +67,7 @@ gem "slim", "~> 5.2"
 
 gem "tailwindcss-rails", "~> 4.4"
 
-gem "view_component", "~> 4.6"
+gem "view_component", "~> 4.11"
 
 gem "ransack", "~> 4.4"
 
